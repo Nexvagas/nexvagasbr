@@ -1,1 +1,352 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexVagas | Seu próximo emprego começa aqui</title>
+<meta name="description" content="Encontre oportunidades de emprego, vagas administrativas, estágio e oportunidades PCD no NexVagas.">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff8fb;
+  color: #29212a;
+}
+
+header {
+  background: #e83e83;
+  color: white;
+  padding: 20px;
+}
+
+.topo {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.setas {
+  font-size: 35px;
+  letter-spacing: -12px;
+  padding-right: 10px;
+  color: white;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(135deg, #fce0ec, #fff4f8);
+}
+
+.hero h1 {
+  font-size: 36px;
+  color: #c72c70;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+.busca {
+  display: flex;
+  max-width: 600px;
+  margin: auto;
+  gap: 8px;
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e9b4cd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  background: #e83e83;
+  color: white;
+  padding: 15px 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+h2 {
+  color: #c72c70;
+  margin-bottom: 22px;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+}
+
+.categoria {
+  background: white;
+  padding: 22px 12px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px #0000000d;
+  font-weight: bold;
+}
+
+.destaque {
+  background: #fbe3ee;
+  border-radius: 15px;
+  padding: 30px;
+  margin: 35px 0;
+}
+
+.destaque h2 {
+  margin-bottom: 10px;
+}
+
+.vagas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.vaga {
+  background: white;
+  border: 1px solid #f2d5e2;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.vaga h3 {
+  color: #c72c70;
+  margin-bottom: 10px;
+}
+
+.vaga p {
+  margin: 8px 0;
+  color: #625762;
+}
+
+.vaga a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 17px;
+  border-radius: 7px;
+  background: #e83e83;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.aviso {
+  background: #fff0f5;
+  border-left: 4px solid #e83e83;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  background: #30232c;
+  color: white;
+  padding: 30px 15px;
+  margin-top: 35px;
+}
+
+footer p {
+  margin-top: 10px;
+  color: #f5dce8;
+}
+
+@media (max-width: 600px) {
+  .topo {
+    justify-content: center;
+  }
+
+  nav {
+    text-align: center;
+  }
+
+  nav a {
+    margin: 0 7px;
+    font-size: 14px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+
+  .busca {
+    flex-direction: column;
+  }
+
+  .busca button {
+    width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="topo">
+    <div class="logo">
+      <span class="setas">➜➜</span>
+      <span>NexVagas</span>
+    </div>
+
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#vagas">Vagas</a>
+      <a href="#pcd">PCD</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>Seu próximo emprego começa aqui!</h1>
+  <p>Encontre oportunidades e dê o próximo passo na sua carreira.</p>
+
+  <div class="busca">
+    <input type="text" id="pesquisa" placeholder="Digite o cargo ou área desejada">
+    <button onclick="buscarVagas()">Buscar vagas</button>
+  </div>
+</section>
+
+<main class="container">
+
+  <h2>Explore por categoria</h2>
+
+  <section class="categorias">
+    <div class="categoria">Administrativo</div>
+    <div class="categoria">Recursos Humanos</div>
+    <div class="categoria">Logística</div>
+    <div class="categoria">Estágio</div>
+    <div class="categoria">Tecnologia</div>
+    <div class="categoria">PCD</div>
+  </section>
+
+  <section class="destaque" id="pcd">
+    <h2>Oportunidades PCD</h2>
+    <p>Um espaço dedicado à divulgação de oportunidades para pessoas com deficiência.</p>
+  </section>
+
+  <section id="vagas">
+    <h2>Oportunidades em destaque</h2>
+
+    <div class="vagas" id="listaVagas">
+
+      <article class="vaga">
+        <h3>Assistente Administrativo</h3>
+        <p>Área: Administrativo</p>
+        <p>Confira oportunidades disponíveis nas empresas.</p>
+        <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">Ver oportunidades</a>
+      </article>
+
+      <article class="vaga">
+        <h3>Assistente de RH</h3>
+        <p>Área: Recursos Humanos</p>
+        <p>Encontre vagas e oportunidades na área de RH.</p>
+        <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">Ver oportunidades</a>
+      </article>
+
+      <article class="vaga">
+        <h3>Auxiliar de Logística</h3>
+        <p>Área: Logística</p>
+        <p>Pesquise oportunidades em empresas do setor.</p>
+        <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">Ver oportunidades</a>
+      </article>
+
+      <article class="vaga">
+        <h3>Vagas para PCD</h3>
+        <p>Área: Inclusão profissional</p>
+        <p>Consulte oportunidades destinadas a pessoas com deficiência.</p>
+        <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">Ver oportunidades</a>
+      </article>
+
+    </div>
+
+    <div class="aviso">
+      As oportunidades acima são exemplos de categorias de busca. Consulte o portal oficial para verificar vagas abertas, requisitos e inscrições.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="logo" style="justify-content:center">
+    <span class="setas">➜➜</span>
+    <span>NexVagas</span>
+  </div>
+  <p>Conectando talentos a novas oportunidades.</p>
+  <p>© 2026 NexVagas. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function buscarVagas() {
+  const termo = document.getElementById("pesquisa").value
+    .trim().toLowerCase();
+
+  const vagas = document.querySelectorAll(".vaga");
+  let encontradas = 0;
+
+  vagas.forEach(vaga => {
+    const texto = vaga.innerText.toLowerCase();
+    const mostrar = texto.includes(termo);
+
+    vaga.style.display = mostrar ? "block" : "none";
+
+    if (mostrar) encontradas++;
+  });
+
+  if (termo && encontradas === 0) {
+    alert("Nenhuma categoria encontrada. Tente outro termo.");
+  }
+
+  document.getElementById("vagas").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
+
