@@ -2,899 +2,316 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ed0876">
-  <meta name="description" content="NexVagas: encontre oportunidades de emprego, estágio e vagas PCD. Conectando talentos a novas oportunidades.">
-  <title>NexVagas | Seu próximo emprego começa aqui!</title>
-
-  <style>
-    :root {
-      --pink: #ed0876;
-      --pink-dark: #ad0055;
-      --pink-light: #fff0f8;
-      --text: #17172b;
-      --muted: #686477;
-      --white: #ffffff;
-      --border: #f1d8e8;
-      --shadow: 0 5px 16px rgba(157, 0, 82, .10);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--text);
-      background: linear-gradient(135deg, #fff8fc, #fceafa);
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    button, input {
-      font: inherit;
-    }
-
-    /* CABEÇALHO */
-
-    .topbar {
-      background: linear-gradient(105deg, #fa1688, #d90069);
-      color: white;
-      padding: 17px 4%;
-      box-shadow: 0 3px 14px rgba(110, 0, 55, .15);
-    }
-
-    .nav {
-      max-width: 1400px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 280px;
-    }
-
-    .brand-arrows {
-      display: flex;
-      align-items: center;
-      gap: -3px;
-    }
-
-    .brand-arrows span {
-      font-size: 65px;
-      font-weight: 900;
-      line-height: .8;
-      letter-spacing: -18px;
-      transform: scaleX(1.05);
-    }
-
-    .brand-name {
-      font-size: 37px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-    }
-
-    .brand-tagline {
-      font-size: 13px;
-      margin-top: 3px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a {
-      font-size: 16px;
-      font-weight: 700;
-      padding: 13px 0;
-      border-bottom: 3px solid transparent;
-      transition: .2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      border-color: white;
-    }
-
-    .social-button {
-      border: 1px solid white;
-      border-radius: 30px;
-      padding: 13px 20px;
-      font-weight: 700;
-      white-space: nowrap;
-      transition: .2s;
-    }
-
-    .social-button:hover {
-      background: white;
-      color: var(--pink);
-    }
-
-    /* BANNER PRINCIPAL */
-
-    .hero {
-      min-height: 340px;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 78% 35%, rgba(255,255,255,.8), transparent 26%),
-        linear-gradient(105deg, #ffe5f2 0%, #ffd2e8 54%, #f58aba 100%);
-      display: flex;
-      align-items: center;
-      padding: 40px 4%;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      right: 5%;
-      top: -35px;
-      width: 45%;
-      height: 420px;
-      background: linear-gradient(135deg, rgba(255,255,255,.4), rgba(226,0,105,.15));
-      transform: rotate(-8deg);
-      border-radius: 35px;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    .hero h1 {
-      font-size: clamp(35px, 5vw, 62px);
-      line-height: 1.05;
-      letter-spacing: -2px;
-      max-width: 700px;
-      margin-bottom: 15px;
-    }
-
-    .hero h1 span {
-      color: var(--pink);
-    }
-
-    .hero p {
-      font-size: clamp(17px, 2.2vw, 25px);
-      line-height: 1.3;
-      max-width: 540px;
-      margin-bottom: 23px;
-    }
-
-    .hero-note {
-      position: absolute;
-      right: 9%;
-      top: 48px;
-      z-index: 1;
-      width: 280px;
-      min-height: 205px;
-      padding: 45px 20px;
-      background: #ffb6d8;
-      box-shadow: 0 15px 30px rgba(125, 0, 65, .17);
-      transform: rotate(7deg);
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero-note span {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 33px;
-      color: #48132e;
-      line-height: 1.3;
-    }
-
-    .search-box {
-      display: flex;
-      max-width: 750px;
-      background: white;
-      border: 2px solid #f6d3e6;
-      border-radius: 50px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-      position: relative;
-      z-index: 3;
-    }
-
-    .search-box input {
-      flex: 1;
-      min-width: 0;
-      border: 0;
-      outline: 0;
-      padding: 13px 18px;
-      font-size: 16px;
-      color: var(--text);
-      background: transparent;
-    }
-
-    .search-box button {
-      border: 0;
-      border-radius: 40px;
-      padding: 14px 27px;
-      background: linear-gradient(100deg, #fa268b, #e50070);
-      color: white;
-      font-size: 17px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: .2s;
-      white-space: nowrap;
-    }
-
-    .search-box button:hover {
-      transform: scale(1.03);
-    }
-
-    /* CONTEÚDO */
-
-    .container {
-      width: 92%;
-      max-width: 1400px;
-      margin: auto;
-    }
-
-    .section {
-      padding: 25px 0 12px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 18px;
-    }
-
-    .section-title {
-      font-size: clamp(23px, 3vw, 31px);
-      font-weight: 800;
-      border-left: 6px solid var(--pink);
-      padding-left: 15px;
-    }
-
-    .outline-button {
-      border: 1.5px solid var(--pink);
-      color: var(--pink);
-      background: white;
-      padding: 11px 18px;
-      border-radius: 30px;
-      font-size: 14px;
-      font-weight: 800;
-      transition: .2s;
-      white-space: nowrap;
-    }
-
-    .outline-button:hover {
-      background: var(--pink);
-      color: white;
-    }
-
-    /* CATEGORIAS */
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 14px;
-    }
-
-    .category {
-      background: rgba(255,255,255,.8);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      min-height: 115px;
-      padding: 17px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      text-align: center;
-      font-weight: 800;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .category:hover,
-    .category.selected {
-      transform: translateY(-4px);
-      border-color: var(--pink);
-      background: #fff0f8;
-    }
-
-    .category-icon {
-      font-size: 38px;
-      line-height: 1;
-      color: var(--pink);
-    }
-
-    /* OPORTUNIDADES */
-
-    .jobs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .job-card {
-      background: rgba(255,255,255,.9);
-      border: 1.5px solid var(--border);
-      border-radius: 21px;
-      padding: 19px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      min-height: 230px;
-      transition: .2s;
-    }
-
-    .job-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 9px 22px rgba(157,0,82,.15);
-    }
-
-    .job-icon {
-      font-size: 35px;
-      color: var(--pink);
-      margin-bottom: 9px;
-    }
-
-    .job-card h3 {
-      font-size: 19px;
-      line-height: 1.15;
-      margin-bottom: 6px;
-    }
-
-    .job-area {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 12px;
-    }
-
-    .job-location {
-      font-size: 14px;
-      margin-bottom: 16px;
-    }
-
-    .job-button {
-      display: block;
-      text-align: center;
-      margin-top: auto;
-      background: linear-gradient(100deg, #f82a8d, #e50070);
-      color: white;
-      border-radius: 30px;
-      padding: 12px;
-      font-weight: 800;
-      transition: .2s;
-    }
-
-    .job-button:hover {
-      filter: brightness(.93);
-    }
-
-    .empty-message {
-      display: none;
-      padding: 25px;
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      margin-top: 15px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    /* PCD */
-
-    .pcd-banner {
-      margin: 25px 0 23px;
-      padding: 24px 35px;
-      border-radius: 20px;
-      background: linear-gradient(105deg, #fa268b, #d90069);
-      color: white;
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      box-shadow: 0 7px 18px rgba(185,0,89,.18);
-    }
-
-    .pcd-symbol {
-      width: 105px;
-      height: 105px;
-      flex-shrink: 0;
-      border: 3px solid white;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 60px;
-    }
-
-    .pcd-text {
-      flex: 1;
-      border-left: 2px solid rgba(255,255,255,.8);
-      padding-left: 28px;
-    }
-
-    .pcd-text h2 {
-      font-size: 27px;
-      margin-bottom: 5px;
-    }
-
-    .pcd-text p {
-      font-size: 17px;
-      line-height: 1.4;
-    }
-
-    .pcd-button {
-      background: white;
-      color: var(--pink);
-      border-radius: 35px;
-      padding: 15px 23px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .pcd-button:hover {
-      background: #ffe4f1;
-    }
-
-    /* RODAPÉ */
-
-    footer {
-      background: linear-gradient(105deg, #a90053, #780039);
-      color: white;
-      padding: 28px 4%;
-      margin-top: 20px;
-    }
-
-    .footer-content {
-      max-width: 1400px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 25px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .footer-brand .brand-name {
-      font-size: 33px;
-    }
-
-    .footer-social {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .footer-social a {
-      background: white;
-      color: #a90053;
-      width: 39px;
-      height: 39px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      font-weight: 900;
-      transition: .2s;
-    }
-
-    .footer-social a:hover {
-      transform: translateY(-3px);
-    }
-
-    .copyright {
-      font-size: 12px;
-      line-height: 1.6;
-      text-align: right;
-    }
-
-    @media (max-width: 900px) {
-      .nav {
-        flex-wrap: wrap;
-      }
-
-      .nav-links {
-        gap: 18px;
-      }
-
-      .hero-note {
-        right: 4%;
-        width: 220px;
-      }
-
-      .categories {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .jobs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .pcd-banner {
-        flex-wrap: wrap;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .topbar {
-        padding: 15px 4%;
-      }
-
-      .nav {
-        justify-content: center;
-      }
-
-      .brand {
-        min-width: 0;
-        justify-content: center;
-      }
-
-      .brand-arrows span {
-        font-size: 48px;
-        letter-spacing: -14px;
-      }
-
-      .brand-name {
-        font-size: 29px;
-      }
-
-      .brand-tagline {
-        font-size: 10px;
-      }
-
-      .nav-links {
-        width: 100%;
-        justify-content: space-around;
-        gap: 8px;
-      }
-
-      .nav-links a {
-        font-size: 13px;
-      }
-
-      .social-button {
-        display: none;
-      }
-
-      .hero {
-        min-height: 390px;
-        padding: 35px 5%;
-      }
-
-      .hero::before {
-        right: -25%;
-        width: 80%;
-        opacity: .55;
-      }
-
-      .hero-note {
-        width: 125px;
-        min-height: 105px;
-        top: auto;
-        bottom: 20px;
-        right: 7%;
-        padding: 15px 8px;
-      }
-
-      .hero-note span {
-        font-size: 19px;
-      }
-
-      .hero h1 {
-        font-size: 37px;
-        max-width: 100%;
-      }
-
-      .hero p {
-        font-size: 17px;
-        max-width: 90%;
-      }
-
-      .search-box {
-        border-radius: 18px;
-        flex-direction: column;
-        padding: 8px;
-        max-width: 100%;
-      }
-
-      .search-box input {
-        padding: 13px;
-        font-size: 14px;
-      }
-
-      .search-box button {
-        width: 100%;
-        padding: 13px;
-        font-size: 15px;
-      }
-
-      .container {
-        width: 92%;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .section-title {
-        font-size: 23px;
-      }
-
-      .categories {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-
-      .category {
-        min-height: 105px;
-        font-size: 14px;
-      }
-
-      .category-icon {
-        font-size: 32px;
-      }
-
-      .jobs {
-        grid-template-columns: 1fr;
-      }
-
-      .job-card {
-        min-height: 205px;
-      }
-
-      .pcd-banner {
-        padding: 22px 18px;
-        text-align: center;
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .pcd-symbol {
-        width: 75px;
-        height: 75px;
-        font-size: 42px;
-      }
-
-      .pcd-text {
-        border-left: 0;
-        padding: 0;
-        flex-basis: 100%;
-      }
-
-      .pcd-text h2 {
-        font-size: 22px;
-      }
-
-      .pcd-text p {
-        font-size: 14px;
-      }
-
-      .pcd-button {
-        font-size: 14px;
-      }
-
-      .footer-content {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .copyright {
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e90070">
+<title>NexVagas | Encontre sua oportunidade</title>
+<style>
+:root {
+  --pink:#e90070;
+  --dark:#a90050;
+  --light:#fff0f7;
+  --text:#242033;
+  --muted:#777184;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#fff8fc;color:var(--text)}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+header{background:linear-gradient(110deg,#f51b87,#c90060);color:white;padding:17px 5%}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.arrows{font-size:52px;font-weight:900;letter-spacing:-18px;padding-right:15px}
+.logo strong{font-size:31px;letter-spacing:-1px}
+.logo small{display:block;font-size:11px;margin-top:3px}
+nav{display:flex;gap:25px;align-items:center;font-weight:bold}
+nav a:hover{text-decoration:underline}
+.nav-cta{border:1px solid white;padding:11px 17px;border-radius:30px}
+.hero{background:linear-gradient(110deg,#ffe4f1,#f8b5d5);padding:65px 5%;position:relative;overflow:hidden}
+.hero-inner{max-width:1200px;margin:auto;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,5vw,60px);max-width:650px;line-height:1.05;margin-bottom:15px}
+.hero h1 span{color:var(--pink)}
+.hero p{font-size:19px;margin-bottom:25px}
+.search{display:flex;max-width:700px;background:white;padding:7px;border-radius:45px;box-shadow:0 5px 20px #a900501c}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px 17px;border-radius:40px}
+.btn{border:0;background:var(--pink);color:white;padding:14px 23px;border-radius:35px;font-weight:bold;cursor:pointer}
+.btn:hover{background:var(--dark)}
+.hero-decoration{position:absolute;right:10%;top:35px;font-size:180px;color:#ffffff80;transform:rotate(-12deg)}
+.container{max-width:1200px;width:90%;margin:auto}
+section{padding:35px 0}
+.section-title{font-size:27px;border-left:5px solid var(--pink);padding-left:13px;margin-bottom:20px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.category{background:white;border:1px solid #f3d5e5;border-radius:17px;padding:20px 8px;text-align:center;cursor:pointer;font-weight:bold;box-shadow:0 4px 13px #a9005010}
+.category:hover,.category.active{border-color:var(--pink);background:var(--light);transform:translateY(-3px)}
+.category span{display:block;font-size:33px;margin-bottom:9px;color:var(--pink)}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.job{background:white;border:1px solid #f0d8e5;border-radius:18px;padding:21px;box-shadow:0 4px 14px #a9005010}
+.job .symbol{font-size:32px;color:var(--pink);margin-bottom:10px}
+.job h3{font-size:19px;margin-bottom:8px}
+.job p{color:var(--muted);font-size:14px;margin:7px 0}
+.job a{display:block;text-align:center;background:var(--pink);color:white;padding:12px;border-radius:30px;margin-top:17px;font-weight:bold}
+.job a:hover{background:var(--dark)}
+.pcd{background:linear-gradient(110deg,#ed0876,#ad0055);color:white;border-radius:20px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.pcd h2{font-size:27px;margin-bottom:8px}
+.pcd p{line-height:1.5}
+.pcd a{background:white;color:var(--pink);padding:13px 20px;border-radius:30px;font-weight:bold;white-space:nowrap}
+.company{background:#fff0f7;border:1px solid #f3c7dd;border-radius:22px;padding:30px}
+.company-intro{text-align:center;margin-bottom:25px}
+.company-intro h2{font-size:29px;color:var(--dark);margin-bottom:9px}
+.company-intro p{color:var(--muted);line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14px;font-weight:bold}
+.field input,.field select,.field textarea{width:100%;padding:13px;border:1px solid #e8c9d9;border-radius:10px;background:white;outline-color:var(--pink)}
+.field textarea{min-height:110px;resize:vertical}
+.form-submit{margin-top:18px;text-align:center}
+.notice{font-size:13px;color:var(--muted);margin-top:13px;text-align:center}
+#formMessage{display:none;margin-top:15px;padding:13px;background:white;border-radius:10px;color:var(--dark);text-align:center}
+footer{background:#850044;color:white;padding:30px 5%;margin-top:25px}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer p{font-size:13px;line-height:1.6}
+@media(max-width:850px){
+ .categories{grid-template-columns:repeat(3,1fr)}
+ .jobs{grid-template-columns:repeat(2,1fr)}
+ .hero-decoration{right:2%;font-size:120px}
+}
+@media(max-width:600px){
+ header{padding:14px 4%}
+ .nav{flex-wrap:wrap;justify-content:center}
+ .logo strong{font-size:27px}
+ .arrows{font-size:44px}
+ nav{width:100%;justify-content:space-around;gap:8px;font-size:13px}
+ .nav-cta{padding:9px 11px}
+ .hero{padding:43px 5%}
+ .hero h1{font-size:39px}
+ .hero p{font-size:16px;max-width:85%}
+ .hero-decoration{font-size:95px;right:0;top:15px}
+ .search{border-radius:15px;flex-direction:column}
+ .search input{padding:14px}
+ .search button{width:100%}
+ .container{width:91%}
+ .categories{grid-template-columns:repeat(2,1fr);gap:10px}
+ .category{padding:16px 5px;font-size:14px}
+ .jobs{grid-template-columns:1fr}
+ .pcd{flex-direction:column;text-align:center;padding:25px 18px}
+ .pcd h2{font-size:23px}
+ .company{padding:21px 15px}
+ .company-intro h2{font-size:25px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .footer-inner{justify-content:center;text-align:center}
+}
+</style>
 </head>
-
 <body>
 
-  <header class="topbar">
-    <nav class="nav">
-      <a href="#" class="brand" aria-label="NexVagas - Início">
-        <div class="brand-arrows" aria-hidden="true">
-          <span>»</span>
-        </div>
-        <div>
-          <div class="brand-name">NexVagas</div>
-          <div class="brand-tagline">Conectando talentos a novas oportunidades.</div>
-        </div>
-      </a>
-
-      <div class="nav-links">
-        <a href="#" class="active">⌂ &nbsp; Início</a>
-        <a href="#vagas">▣ &nbsp; Vagas</a>
-        <a href="#pcd">♿ &nbsp; PCD</a>
-      </div>
-
-      <a class="social-button" href="#redes">♡ Siga-nos &nbsp; ▶</a>
+<header>
+  <div class="nav">
+    <a href="#" class="logo">
+      <span class="arrows">»</span>
+      <span><strong>NexVagas</strong><small>Conectando talentos a oportunidades.</small></span>
+    </a>
+    <nav>
+      <a href="#">Início</a>
+      <a href="#vagas">Vagas</a>
+      <a href="#pcd">PCD</a>
+      <a class="nav-cta" href="#empresas">Para empresas</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-note">
-        <span>Você<br>consegue!<br>♡</span>
-      </div>
+<main>
+<section class="hero">
+  <div class="hero-decoration">»</div>
+  <div class="hero-inner">
+    <h1>Seu próximo emprego <span>começa aqui!</span></h1>
+    <p>Descubra oportunidades e dê o próximo passo na sua carreira.</p>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Digite o cargo ou área desejada..." aria-label="Buscar vagas">
+      <button class="btn" type="submit">Buscar vagas →</button>
+    </form>
+  </div>
+</section>
 
-      <div class="hero-content">
-        <h1>Seu próximo<br>emprego <span>começa aqui!</span></h1>
-        <p>Encontre oportunidades de trabalho, estágio e muito mais.</p>
+<div class="container">
+<section id="categorias">
+  <h2 class="section-title">Explore por categoria</h2>
+  <div class="categories">
+    <button class="category" data-filter="administrativo"><span>▣</span>Administrativo</button>
+    <button class="category" data-filter="recursos humanos"><span>♟</span>Recursos Humanos</button>
+    <button class="category" data-filter="logística"><span>🚚</span>Logística</button>
+    <button class="category" data-filter="estágio"><span>🎓</span>Estágio</button>
+    <button class="category" data-filter="tecnologia"><span>▱</span>Tecnologia</button>
+    <button class="category" data-filter="pcd"><span>♿</span>PCD</button>
+  </div>
+</section>
 
-        <form class="search-box" id="searchForm">
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="⌕  Digite o cargo ou área desejada..."
-            aria-label="Digite o cargo ou área desejada"
-          >
-          <button type="submit">Buscar Vagas &nbsp; →</button>
-        </form>
-      </div>
-    </section>
+<section id="vagas">
+  <h2 class="section-title">Oportunidades em destaque</h2>
+  <div class="jobs" id="jobList">
+    <article class="job" data-category="administrativo">
+      <div class="symbol">▣</div><h3>Assistente Administrativo</h3>
+      <p>Área: Administrativo</p><p>📍 Diversas regiões</p>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=Assistente%20Administrativo" target="_blank" rel="noopener">Buscar oportunidades →</a>
+    </article>
+    <article class="job" data-category="recursos humanos">
+      <div class="symbol">♟</div><h3>Assistente de RH</h3>
+      <p>Área: Recursos Humanos</p><p>📍 Diversas regiões</p>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=Assistente%20de%20RH" target="_blank" rel="noopener">Buscar oportunidades →</a>
+    </article>
+    <article class="job" data-category="logística">
+      <div class="symbol">🚚</div><h3>Auxiliar de Logística</h3>
+      <p>Área: Logística</p><p>📍 Diversas regiões</p>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20de%20Logistica" target="_blank" rel="noopener">Buscar oportunidades →</a>
+    </article>
+    <article class="job" data-category="estágio">
+      <div class="symbol">🎓</div><h3>Estágio Administrativo</h3>
+      <p>Área: Estágio</p><p>📍 Diversas regiões</p>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=Estagio%20Administrativo" target="_blank" rel="noopener">Buscar oportunidades →</a>
+    </article>
+    <article class="job" data-category="tecnologia">
+      <div class="symbol">▱</div><h3>Assistente de Tecnologia</h3>
+      <p>Área: Tecnologia</p><p>📍 Remoto / Presencial</p>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=Assistente%20de%20Tecnologia" target="_blank" rel="noopener">Buscar oportunidades →</a>
+    </article>
+    <article class="job" data-category="pcd">
+      <div class="symbol">♿</div><h3>Oportunidades para PCD</h3>
+      <p>Área: Inclusão profissional</p><p>📍 Diversas regiões</p>
+      <a href="https://www.linkedin.com/jobs/search/?keywords=Vagas%20PCD" target="_blank" rel="noopener">Buscar oportunidades →</a>
+    </article>
+  </div>
+  <p id="emptyMessage" style="display:none;text-align:center;padding:20px">Nenhuma categoria encontrada. Tente outra pesquisa.</p>
+  <p style="font-size:12px;color:#777184;margin-top:13px">As opções acima direcionam para pesquisas de oportunidades em sites externos. Confira os requisitos e a disponibilidade diretamente com o anunciante.</p>
+</section>
 
-    <div class="container">
+<section id="pcd">
+  <div class="pcd">
+    <div><h2>Inclusão que transforma! ♿</h2>
+    <p>O NexVagas acredita no talento de todas as pessoas.<br>Encontre oportunidades para pessoas com deficiência.</p></div>
+    <a href="https://www.linkedin.com/jobs/search/?keywords=Vagas%20PCD" target="_blank" rel="noopener">Buscar vagas PCD →</a>
+  </div>
+</section>
 
-      <section class="section" id="categorias">
-        <div class="section-heading">
-          <h2 class="section-title">Explore por categoria</h2>
-        </div>
-
-        <div class="categories">
-          <button class="category" data-filter="administrativo">
-            <span class="category-icon">▣</span>
-            <span>Administrativo</span>
-          </button>
-
-          <button class="category" data-filter="recursos humanos">
-            <span class="category-icon">♟</span>
-            <span>Recursos Humanos</span>
-          </button>
-
-          <button class="category" data-filter="logística">
-            <span class="category-icon">🚚</span>
-            <span>Logística</span>
-          </button>
-
-          <button class="category" data-filter="estágio">
-            <span class="category-icon">🎓</span>
-            <span>Estágio</span>
-          </button>
-
-          <button class="category" data-filter="tecnologia">
-            <span class="category-icon">▱</span>
-            <span>Tecnologia</span>
-          </button>
-
-          <button class="category" data-filter="pcd">
-            <span class="category-icon">♿</span>
-            <span>PCD</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="section" id="vagas">
-        <div class="section-heading">
-          <h2 class="section-title">Oportunidades em destaque</h2>
-          <a class="outline-button" href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener">
-            Ver todas as vagas →
-          </a>
-        </div>
-
-        <div class="jobs" id="jobList">
-
-          <article class="job-card" data-category="administrativo">
-            <div class="job-icon">▣</div>
-            <h3>Assistente Administrativo</h3>
-            <p class="job-area">Área: Administrativo</p>
-            <p class="job-location">📍 Remoto / Presencial</p>
-            <a class="job-button" href="https://www.linkedin.com/jobs/search/?keywords=Assistente%20Administrativo" target="_blank" rel="noopener">
-              Buscar vaga →
-            </a>
-          </article>
-
-          <article class="job-card" data-category="recursos humanos">
-            <div class="job-icon">♟</div>
-            <h3>Assistente de RH</h3>
-            <p class="job-area">Área: Recursos Humanos</p>
-            <p class="job-location">📍 Remoto / Presencial</p>
-            <a class="job-button" href="https://www.linkedin.com/jobs/search/?keywords=Assistente%20de%20RH" target="_blank" rel="noopener">
-              Buscar vaga →
-            </a>
-          </article>
-
-          <article class="job-card" data-category="logística">
-            <div class="job-icon">🚚</div>
-            <h3>Auxiliar de Logística</h3>
-            <p class="job-area">Área: Logística</p>
-            <p class="job-location">📍 Presencial</p>
-            <a class="job-button" href="https://www.linkedin.com/jobs/search/?keywords=Auxiliar%20de%20Logistica" target="_blank" rel="noopener">
-              Buscar vaga →
-            </a>
-          </article>
-
-          <article class="job-card" data-category="pcd">
-            <div class="job-icon">♿</div>
-            <h3>Vagas para PCD</h3>
-            <p class="job-area">Área: Inclusão Profissional</p>
-            <p class="job-location">📍 Diversas regiões</p>
-            <a class="job-button" href="https://www.linkedin.com/jobs/search/?keywords=Vagas%20PCD" target="_blank" rel="noopener">
-              Buscar vaga →
-            </a>
-          </article>
-
-          <article class="job-card" data-category="estágio">
-            <div class="job-icon">🎓</div>
-            <h3>Estágio Administrativo</h3>
-            <p class="job-area">Área: Estágio</p>
-            <p class="job-location">📍 Diversas regiões</p>
-            <a class="job-button" href="https://www.linkedin.com/jobs/search/?keywords=Estagio%20Administrativo" target="_blank" rel="noopener">
-              Buscar vaga →
-            </a>
-          </article>
-
-          <article class="job-card" data-category="tecnologia">
-            <div class="job-icon">▱</div>
-            <h3>Assistente de Tecnologia</h3>
-            <p class="job-area">Área: Tecnologia</p>
-            <p class="job-location">📍 Remoto / Presencial</p>
-            <a class="job-button" href="https://www.linkedin.com/jobs/search/?keywords=Assistente%20de%20Tecnologia" target="_blank" rel="noopener">
-              Buscar vaga →
-            </a>
-          </article>
-
-        </div>
-
-        <div class="empty-message" id="emptyMessage">
-          Não encontramos essa categoria nesta seleção. Tente outro cargo ou área.
-        </div>
-      </section>
-
-      <section class="pcd-banner" id="pcd">
-        <div class="pcd-symbol">♿</div>
-
-        <div class="pcd-text">
-          <h2>Inclusão que transforma!</h2>
-          <p>O NexVagas acredita no talento de todas as pessoas.<br>
-          Confira oportunidades para PCD e faça parte do mercado de trabalho!</p>
-        </div>
-
-        <a class="pcd-button" href="https://www.linkedin.com/jobs/search/?keywords=Vagas%20PCD" target="_blank" rel="noopener">
-          Ver vagas PCD →
-        </a>
-      </section>
-
+<section id="empresas">
+  <div class="company">
+    <div class="company-intro">
+      <h2>Sua empresa está contratando?</h2>
+      <p>Divulgue suas oportunidades no NexVagas e conecte-se a novos talentos!</p>
     </div>
-  </main>
 
-  <footer id="redes">
-    <div class="footer-content">
+    <form id="companyForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="companyName">Nome da empresa *</label>
+          <input id="companyName" required placeholder="Nome da empresa">
+        </div>
+        <div class="field">
+          <label for="contactName">Responsável pelo contato *</label>
+          <input id="contactName" required placeholder="Seu nome">
+        </div>
+        <div class="field">
+          <label for="contactEmail">E-mail para contato *</label>
+          <input id="contactEmail" type="email" required placeholder="voce@empresa.com">
+        </div>
+        <div class="field">
+          <label for="jobTitle">Cargo disponível *</label>
+          <input id="jobTitle" required placeholder="Ex.: Assistente Administrativo">
+        </div>
+        <div class="field">
+          <label for="city">Cidade e estado *</label>
+          <input id="city" required placeholder="Ex.: Nova Iguaçu - RJ">
+        </div>
+        <div class="field">
+          <label for="contract">Tipo de contratação</label>
+          <select id="contract">
+            <option value="">Selecione</option>
+            <option>CLT</option>
+            <option>Estágio</option>
+            <option>Jovem Aprendiz</option>
+            <option>Temporário</option>
+            <option>Prestador de serviços</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="salary">Salário ou faixa salarial</label>
+          <input id="salary" placeholder="Ex.: R$ 2.000 a R$ 2.500">
+        </div>
+        <div class="field">
+          <label for="applicationLink">Link oficial para candidatura</label>
+          <input id="applicationLink" type="url" placeholder="https://...">
+        </div>
+        <div class="field full">
+          <label for="description">Descrição da vaga *</label>
+          <textarea id="description" required placeholder="Descreva as atividades, requisitos e benefícios..."></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn" type="submit">Enviar interesse em divulgar vaga →</button>
+      </div>
+      <p class="notice">As informações serão analisadas antes de uma oportunidade ser publicada. O envio ficará disponível quando o canal de recebimento do NexVagas for configurado.</p>
+      <div id="formMessage" role="status"></div>
+    </form>
+  </div>
+</section>
+</div>
+</main>
 
-      <div 
+<footer>
+  <div class="footer-inner">
+    <div class="logo"><span class="arrows">»</span><span><strong>NexVagas</strong><small>Conectando talentos a oportunidades.</small></span></div>
+    <p>© 2026 NexVagas. Todos os direitos reservados.<br>Oportunidades e inclusão para todos.</p>
+  </div>
+</footer>
+
+<script>
+const input = document.getElementById("searchInput");
+const cards = [...document.querySelectorAll(".job")];
+const categories = [...document.querySelectorAll(".category")];
+const empty = document.getElementById("emptyMessage");
+let selectedCategory = "";
+
+function filterJobs(){
+  const term = input.value.trim().toLowerCase();
+  let count = 0;
+  cards.forEach(card=>{
+    const matchText = card.innerText.toLowerCase().includes(term);
+    const matchCategory = !selectedCategory || card.dataset.category === selectedCategory;
+    const visible = matchText && matchCategory;
+    card.style.display = visible ? "block" : "none";
+    if(visible) count++;
+  });
+  empty.style.display = count ? "none" : "block";
+}
+
+document.getElementById("searchForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  selectedCategory = "";
+  categories.forEach(c=>c.classList.remove("active"));
+  filterJobs();
+  document.getElementById("vagas").scrollIntoView({behavior:"smooth"});
+});
+
+input.addEventListener("input",filterJobs);
+
+categories.forEach(button=>{
+  button.addEventListener("click",()=>{
+    selectedCategory = selectedCategory === button.dataset.filter ? "" : button.dataset.filter;
+    categories.forEach(c=>c.classList.toggle("active",c.dataset.filter === selectedCategory));
+    input.value = "";
+    filterJobs();
+    document.getElementById("vagas").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+document.getElementById("companyForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const message = document.getElementById("formMessage");
+  message.style.display = "block";
+  message.textContent = "Formulário preenchido! O recebimento ainda está sendo configurado. Seus dados não foram enviados. Aguarde a ativação do canal oficial do NexVagas.";
+});
+</script>
+</body>
+</html>
+
